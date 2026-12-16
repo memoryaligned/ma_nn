@@ -1,0 +1,7 @@
+{
+  "project_name": "nn_project",
+  "model_name": "custom_model",
+  "repo_name": "{{cookiecutter.project_name.lower().replace(' ', '_')}}",
+  "author_name": "Your name (or org/company/team)",
+  "description": "Name of your model"
+}
