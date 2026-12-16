@@ -1,0 +1,30 @@
+seed: 42
+deterministic: true
+
+model:
+  in_features: 32
+  hidden_dim: 128
+  num_blocks: 2
+  dropout: 0.1
+
+data:
+  batch_size: 64
+  num_workers: 0
+  train_samples: 1024
+  val_samples: 256
+  test_samples: 256
+  positive_rate: 0.084
+
+training:
+  epochs: 5
+  lr: 0.001
+  weight_decay: 0.01
+  grad_clip_norm: 1.0
+
+evaluation:
+  threshold: 0.42
+
+onnx:
+  opset_version: 17
+  rtol: 1.0e-4
+  atol: 1.0e-5

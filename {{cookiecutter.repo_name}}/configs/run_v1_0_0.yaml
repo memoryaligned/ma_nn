@@ -1,0 +1,17 @@
+base_config: configs/base.yaml
+run_version: v1_0_0
+seed: 20261216
+
+model:
+  hidden_dim: 160
+  num_blocks: 3
+
+training:
+  epochs: 8
+  lr: 0.0008
+
+evaluation:
+  threshold: 0.42
+
+onnx:
+  opsete_version: 17

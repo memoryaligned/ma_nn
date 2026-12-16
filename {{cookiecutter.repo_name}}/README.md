@@ -1,8 +1,16 @@
-# {{cookiecutter.project_name}}
+# {{cookiecutter.project_name}} for {{cookiecutter.model_name}}
 
-=====================================
+Reproducible PyTorch training, evaluation and ONNX export pipeline.
 
-TODO: provide guidance on shap 
+## Quickstart
+
+```bash
+python -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.lock
+pytest
+bash scripts/smoke_check.sh
+```
 
 ## Project Organization
 

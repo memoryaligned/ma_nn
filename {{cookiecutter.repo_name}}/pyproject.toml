@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "{{cookiecutter.project_name}}"
+version = "1.0.0"
+description = "{{cookiecutter.description}}"
+requires-python = ">=3.13"
+dependencies = [
+  "numpy",
+  "onnx",
+  "onnxruntime",
+  "pyyaml",
+  "scikit-learn",
+  "torch",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest",
+]
+
+[tool.setuptools.packages.find]
+where=["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
