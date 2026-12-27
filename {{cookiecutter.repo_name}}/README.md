@@ -25,7 +25,7 @@ bash scripts/smoke_check.sh
 |   |-- run_v1_0_0.yaml          <- deterministic runtime (seeds, opset, thresholds)
 |-- runbooks/
 |   |-- train_and_verify.md      <- reproduce training, ONNX export and signoff
-    |-- incident_respoonse.md    <- rollback, drift triage, OOM/NaN recovery
+    |-- incident_response.md     <- rollback, drift triage, OOM/NaN recovery
 |-- docs/
 |   |-- eval_v1_0_0.md           <- stakeholder evaluation reports and architecture notes
 |-- scripts/
