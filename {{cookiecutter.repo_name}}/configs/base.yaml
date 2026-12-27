@@ -25,6 +25,6 @@ evaluation:
   threshold: 0.42
 
 onnx:
-  opset_version: 17
+  opset_version: 25
   rtol: 1.0e-4
   atol: 1.0e-5
