@@ -1,6 +1,6 @@
 base_config: configs/base.yaml
 run_version: v1_0_0
-seed: 20261216
+seed: 20271227
 
 model:
   hidden_dim: 160
@@ -14,4 +14,4 @@ evaluation:
   threshold: 0.42
 
 onnx:
-  opsete_version: 17
+  opset_version: 25
