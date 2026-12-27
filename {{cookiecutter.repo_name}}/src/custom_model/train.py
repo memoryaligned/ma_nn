@@ -10,9 +10,9 @@ import torch
 import torch.nn as nn
 import yaml
 
-from {{cookiecutter.model_name}}.data import build_dataloaders, save_manifest
-from {{cookiecutter.model_name}}.evaluate import evaluate_dataset
-from {{cookiecutter.model_name}}.model import {{cookiecutter.model_name}}
+from custom_model.data import build_dataloaders, save_manifest
+from custom_model.evaluate import evaluate_dataset
+from custom_model.model import {{cookiecutter.model_name}}
 
 
 def load_config(config_path: str) -> dict:
@@ -32,13 +32,13 @@ def load_config(config_path: str) -> dict:
     return cfg
 
 
-def set_determinism(seed: in, deterministic: bool = True) -> None:
+def set_determinism(seed: int, deterministic: bool = True) -> None:
     random.seed(seed)
     np.random.seed(seed)
     torch.manual_seed(seed)
     torch.cuda.manual_seed_all(seed)
     if deterministic:
-        torch.use_deterministic_algorims(True, warn_only=True)
+        torch.use_deterministic_algorithms(True, warn_only=True)
         torch.backends.cudnn.deterministic = True
         torch.backends.cudnn.benchmark = False
 
@@ -76,8 +76,8 @@ def main() -> None:
     splits = build_dataloaders(cfg)
     save_manifest(splits.manifest, str(out_dir / "data_manifest.json"))
 
-    device.torch.device("cuda" if torch.cuda.is_available() else "cpu")
-    model = {{cookeicutter.model_name}}(**cfg["model"]).to(device)
+    device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+    model = {{cookiecutter.model_name}}(**cfg["model"]).to(device)
     optimizer = torch.optim.AdamW(
         model.parameters(),
         lr=float(cfg["training"]["lr"]),

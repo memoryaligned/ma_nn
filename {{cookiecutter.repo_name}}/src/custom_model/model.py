@@ -3,8 +3,8 @@ from torch import nn
 import torch.nn.functional as F
 
 
-class GatedResidualBlocvk(nn.Module):
-    def __init__(sefl, dim: int, dropout: float = 0.1) -> None:
+class GatedResidualBlock(nn.Module):
+    def __init__(self, dim: int, dropout: float = 0.1) -> None:
         super().__init__()
         self.norm = nn.LayerNorm(dim)
         self.fc_value = nn.Linear(dim, dim)

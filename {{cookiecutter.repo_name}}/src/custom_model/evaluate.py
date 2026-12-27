@@ -1,3 +1,5 @@
+import torch
+import numpy as np
 import torch.nn as nn
 from sklearn.metrics import average_precision_score, brier_score_loss, f1_score, precision_score, recall_score, roc_auc_score
 from torch.utils.data import DataLoader
@@ -10,9 +12,9 @@ def evaluate_dataset(
     device: torch.device,
     threshold: float = 0.42,
     max_steps: int | None = None,
-) -> dict[strc, float]:
+) -> dict[str, float]:
     model.eval()
-    criterion = nn.BCEWithLogisLoss()
+    criterion = nn.BCEWithLogitsLoss()
     losses: list[float] = []
     all_probs: list[np.ndarray] = []
     all_targets: list[np.ndarray] = []
