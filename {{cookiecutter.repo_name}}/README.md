@@ -1,8 +1,16 @@
-# {{cookiecutter.project_name}}
+# {{cookiecutter.project_name}} for {{cookiecutter.model_name}}
 
-=====================================
+Reproducible PyTorch training, evaluation and ONNX export pipeline.
 
-TODO: provide guidance on shap 
+## Quickstart
+
+```bash
+python -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.lock
+pytest
+bash scripts/smoke_check.sh
+```
 
 ## Project Organization
 
@@ -16,13 +24,16 @@ TODO: provide guidance on shap
 |   |-- base.yml
 |   |-- run_v1_0_0.yaml          <- deterministic runtime (seeds, opset, thresholds)
 |-- runbooks/
+|   |-- baseline/                <- baseline docs for building custom NN
+|       |-- skip                 <- manage activation memory by merging tensors
 |   |-- train_and_verify.md      <- reproduce training, ONNX export and signoff
-    |-- incident_respoonse.md    <- rollback, drift triage, OOM/NaN recovery
+    |-- incident_response.md     <- rollback, drift triage, OOM/NaN recovery
 |-- docs/
 |   |-- eval_v1_0_0.md           <- stakeholder evaluation reports and architecture notes
 |-- scripts/
 |   |-- smoke_check.sh           <- fast dry-run/schema/parity checks
 |   |-- export_onnx.sh           <- wrapper for reproducible ONNX export + parity
+|   |-- train_model.sh           <- train the model and save the artifacts
 |-- src/
 |   |-- MODEL_NAME/
 |       |-- __init__.py
