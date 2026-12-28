@@ -14,7 +14,7 @@ becaues PyTorch's $+$ requires identical tensor shapes.
 
 ## When to Use a Shortcut for Stride/Channel Changes
 
-Use a projectin shortcut on the skip path when:
+Use a projection shortcut on the skip path when:
 
 - You are inside a residual stage and changing resolution or width (e.g.,
   ResNet stage 2 -> 3: $stride=2$, $64 -> 128$ channels).
