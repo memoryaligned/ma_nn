@@ -2,7 +2,14 @@
 
 Memoryaligned Neural Network Project Cookiecutter
 
-TODO: implement src/custom_model/export_onnx.py
+TODO: pytorch benchmark harness (maybe)
+- warmed up p50, p95 latency
+- peak VRAM
+- gate health (for gated skip blocks)
+- overall metrics
+- rare/fine-grained slice metrics
+- stress-slice deltas
+- A3 branch-muted evaluation ($scale = 0.0$)
 
 ## Packages
 
