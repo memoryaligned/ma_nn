@@ -24,6 +24,8 @@ bash scripts/smoke_check.sh
 |   |-- base.yml
 |   |-- run_v1_0_0.yaml          <- deterministic runtime (seeds, opset, thresholds)
 |-- runbooks/
+|   |-- baseline/                <- baseline docs for building custom NN
+|       |-- skip                 <- manage activation memory by merging tensors
 |   |-- train_and_verify.md      <- reproduce training, ONNX export and signoff
     |-- incident_response.md     <- rollback, drift triage, OOM/NaN recovery
 |-- docs/
@@ -31,6 +33,7 @@ bash scripts/smoke_check.sh
 |-- scripts/
 |   |-- smoke_check.sh           <- fast dry-run/schema/parity checks
 |   |-- export_onnx.sh           <- wrapper for reproducible ONNX export + parity
+|   |-- train_model.sh           <- train the model and save the artifacts
 |-- src/
 |   |-- MODEL_NAME/
 |       |-- __init__.py
