@@ -2,7 +2,10 @@
 
 MODEL_VERSION=v1_0_0
 
-SHORT_SHA=$(git rev-parse --short HEAD)
+SHORT_SHA=$(git rev-parse --short HEAD 2> /dev/null)
+if [ $? -ne 0 ]; then
+  SHORT_SHA='latest'
+fi
 RUN_ID="${MODEL_VERSION}_$(date -u +\%Y\%m\%dT\%H\%M\%SZ)_${SHORT_SHA}"
 OUT_DIR="artifacts/runs/${RUN_ID}"
 
